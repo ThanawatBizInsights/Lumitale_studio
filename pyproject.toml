@@ -1,0 +1,15 @@
+[project]
+name = "lumitale-studio"
+version = "0.1.0"
+description = "LumiTale Music Video Studio: audio analysis, storyboard, ElevenCreative job specs, generation ledger, Remotion timeline."
+requires-python = ">=3.10"
+dependencies = ["librosa>=0.10", "numpy>=1.26", "soundfile>=0.12", "jsonschema>=4.20"]
+
+[project.scripts]
+lumitale = "studio.cli:main"
+
+[tool.setuptools]
+packages = ["studio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

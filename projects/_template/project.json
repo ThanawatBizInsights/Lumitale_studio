@@ -1,0 +1,24 @@
+{
+  "project_id": "_template",
+  "title": "Untitled song",
+  "artist": "",
+  "song": {},
+  "deliverables": {
+    "youtube": {"width": 1920, "height": 1080, "fps": 30},
+    "reel": {"width": 1080, "height": 1920, "fps": 30, "requested": false}
+  },
+  "policy": {
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "narrative_model": "bytedance-seedance-v2.5",
+    "performance_model": "creatify-aurora-2",
+    "still_model": "bytedance-seedream-5.5",
+    "audio_reference_for_narrative": true,
+    "reuse_repeated_performance": true
+  },
+  "elevencreative": {
+    "flow_id": null,
+    "flow_url": null
+  },
+  "assets": {}
+}

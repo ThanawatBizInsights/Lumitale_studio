@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LumiTale storyboard",
+  "type": "object",
+  "required": ["version", "fps", "song", "policy", "sections", "scenes"],
+  "properties": {
+    "version": {"const": 1},
+    "project_id": {"type": ["string", "null"]},
+    "title": {"type": ["string", "null"]},
+    "fps": {"type": "integer", "enum": [24, 25, 30, 60]},
+    "song": {
+      "type": "object",
+      "required": ["tempo_bpm", "seconds_per_bar"],
+      "properties": {
+        "master": {"type": ["string", "null"]},
+        "sha256": {"type": ["string", "null"]},
+        "duration_s": {"type": ["number", "null"]},
+        "tempo_bpm": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "policy": {"type": "object"},
+    "sections": {"type": "array", "items": {"type": "object", "required": ["name", "label", "start_s", "end_s"]}},
+    "experiment": {"type": "object"},
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "section", "start_s", "end_s", "duration_s", "start_frame", "end_frame",
+                     "strategy", "shot", "prompt", "status", "generation", "transition_in", "reel"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^S[0-9]{3}[a-z]?$"},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "exclusiveMinimum": 0},
+          "start_frame": {"type": "integer", "minimum": 0},
+          "end_frame": {"type": "integer", "minimum": 1},
+          "strategy": {"enum": ["narrative", "performance", "still", "reuse"]},
+          "status": {"enum": ["planned", "prompted", "queued", "generated", "failed", "rejected", "approved"]},
+          "characters": {"type": "array", "items": {"type": "string"}},
+          "environment": {"type": ["string", "null"]},
+          "lyrics": {"type": "string"},
+          "shot": {"type": "object", "required": ["framing", "camera", "action"]},
+          "prompt": {"type": "string"},
+          "negative_prompt": {"type": "string"},
+          "generation": {
+            "type": "object",
+            "properties": {
+              "model_id": {"type": ["string", "null"]},
+              "model_parameters": {"type": "object"},
+              "gen_start_s": {"type": "number"},
+              "gen_duration_s": {"type": "number"},
+              "needs_audio_ref": {"type": "boolean"},
+              "audio_ref": {"type": "string"}
+            }
+          },
+          "reuse": {"type": "object", "required": ["scene_id"]},
+          "transition_in": {"type": "object", "required": ["type", "frames"],
+            "properties": {"type": {"enum": ["cut", "crossfade", "flash", "whip", "fade_in", "dip_to_black"]}}},
+          "approved_generation_id": {"type": ["string", "null"]},
+          "takes": {"type": "array"},
+          "reel": {"type": "object",
+            "properties": {"mode": {"enum": ["crop", "letterbox", "vertical_generation"]},
+                           "focus_x": {"type": "number", "minimum": 0, "maximum": 1}}}
+        }
+      }
+    }
+  }
+}

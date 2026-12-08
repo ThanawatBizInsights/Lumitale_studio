@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# media are large and per-production: keep them out of git (the ledger + JSON are tracked)
+projects/*/audio/master/*
+projects/*/segments/*.wav
+projects/*/clips/**/*.mp4
+projects/*/clips/**/*.mov
+projects/*/clips/**/*.png
+projects/*/clips/**/*.jpg
+projects/*/renders/*
+!projects/**/.gitkeep
+remotion/public/*
+!remotion/public/.gitkeep

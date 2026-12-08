@@ -1,0 +1,38 @@
+{
+  "_comment": "Gate 2. Fill in approved characters/environments. 'refs' are paths inside the project (bible/refs/...). Upload each to ElevenCreative and register its asset id with `lumitale asset`.",
+  "style": {
+    "look": "cinematic, anamorphic, filmic grain",
+    "palette": "warm amber highlights, teal shadows",
+    "lens": "35mm and 85mm, shallow depth of field",
+    "lighting": "soft motivated light, golden hour",
+    "negative": []
+  },
+  "characters": [
+    {
+      "id": "lead",
+      "name": "the lead singer",
+      "identity": "TODO: approved identity description (age, hair, face, build)",
+      "identity_cue": "TODO: 3-6 word cue, e.g. 'red scarf, silver earring'",
+      "wardrobe": "TODO",
+      "refs": ["bible/refs/lead_front.png", "bible/refs/lead_three_quarter.png"],
+      "performance_still": "bible/refs/lead_performance.png"
+    }
+  ],
+  "environments": [
+    {
+      "id": "env1",
+      "name": "TODO",
+      "description": "TODO: environment description",
+      "lighting": "",
+      "refs": ["bible/refs/env1_plate.png"]
+    }
+  ],
+  "story": {
+    "logline": "TODO",
+    "arc": {
+      "intro":   {"action": "TODO", "emotion": "", "environment": "env1"},
+      "verse 1": {"actions": ["TODO shot 1 action", "TODO shot 2 action"], "environment": "env1"},
+      "chorus":  {"action": "sings the line directly to camera", "environment": "env1"}
+    }
+  }
+}

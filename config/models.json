@@ -1,0 +1,73 @@
+{
+  "_comment": "Verified against ElevenCreative MCP on 2026-12-08 (creative_get_flow_node_types, creative_get_model_schema, creative_run_flow_nodes estimate_only). Re-verify with `lumitale audit` notes in docs/TOOL_AUDIT.md before each production. Credit rates drift - always run estimate_only on the real batch before Gate 3.",
+  "verified_at": "2026-12-08",
+  "account_tier": "creator",
+  "models": {
+    "bytedance-seedance-v2.5": {
+      "role": "narrative / audio-driven hero shots",
+      "node_type": "video-generation",
+      "params": {
+        "aspect_ratio": ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+        "resolution": ["480p", "720p", "1080p", "4k"],
+        "duration_secs": {"min": 4, "max": 30, "step": 1},
+        "generate_audio": "bool (MUST stay true when reference_audios is wired)"
+      },
+      "input_ports": ["prompt", "start_frame", "end_frame", "reference_images", "reference_videos", "reference_audios"],
+      "max_references": 10,
+      "credits_per_second": {"480p": 1302.2, "720p": 2800.7, "1080p": 6264.8},
+      "rate_source": "estimate_only: 480p/10s=13021.6, 720p/5s=14003.3, 1080p/5s=31324.0"
+    },
+    "bytedance-seedance-v2.5-flash": {
+      "role": "cheap drafts / animatics / B-roll",
+      "node_type": "video-generation",
+      "params": {
+        "aspect_ratio": ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+        "resolution": ["480p", "720p"],
+        "duration_secs": {"min": 4, "max": 30, "step": 1},
+        "generate_audio": "bool"
+      },
+      "input_ports": ["prompt", "start_frame", "end_frame", "reference_images", "reference_videos", "reference_audios"],
+      "credits_per_second": {"480p": 852.0, "720p": 1832.4},
+      "rate_source": "estimate_only: 480p/5s=4259.8, 720p/5s=9161.8"
+    },
+    "bytedance-seedance-v2-mini": {
+      "role": "budget B-roll fallback",
+      "node_type": "video-generation",
+      "credits_per_second": {"720p": 916.2},
+      "rate_source": "estimate_only: 720p/5s=4580.9"
+    },
+    "creatify-aurora-2": {
+      "role": "singing performance from still image + vocal stem",
+      "node_type": "video-generation",
+      "params": {"resolution": ["480p", "720p", "1080p", "2K"]},
+      "input_ports": ["prompt", "image (required)", "audio (required)"],
+      "limits": {"max_audio_secs": 59.7, "max_audio_secs_2k": 14.375},
+      "credits_per_second": null,
+      "rate_source": "UNPRICED - estimate_only needs wired image+audio; price at Gate 3 once the song is uploaded"
+    },
+    "creatify-aurora": {
+      "role": "long singing takes (audio up to 5 min)",
+      "node_type": "video-generation",
+      "params": {"resolution": ["480p", "720p"]},
+      "input_ports": ["prompt", "image (required)", "audio (required)"],
+      "exposable": ["audio_guidance_scale", "guidance_scale", "resolution"],
+      "credits_per_second": null
+    },
+    "sync-lipsync-v3": {
+      "role": "re-lipsync an existing (approved) performance clip to the vocal segment",
+      "node_type": "video-generation",
+      "params": {"sync_mode": ["cut_off", "loop", "bounce", "silence", "remap"]},
+      "input_ports": ["audio (required)", "video (required)"],
+      "credits_per_second": null
+    },
+    "bytedance-seedream-5.5": {
+      "role": "character sheets, environment plates, start/end keyframes",
+      "node_type": "image-generation",
+      "credits_per_image": 98.2,
+      "rate_source": "estimate_only: 16:9 2K = 98.16"
+    }
+  },
+  "unavailable_in_session": [
+    "creative_create_asset_upload / creative_finalize_asset_upload (referenced by other tools but not exposed) -> use manual upload or creative_attach_reference_file with a direct https URL"
+  ]
+}
